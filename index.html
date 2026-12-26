@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter For You</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #5658a9, #574f6e);
+      font-family: 'Georgia', serif;
+      padding: 20px;
+      color: #4a2c2a;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-blur {
+      position: fixed;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      background-image: url('Br.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px);
+      transform: scale(1.05);
+      z-index: -2;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    body.unlocked .bg-blur,
+    body.unlocked .bg-overlay {
+      opacity: 1;
+    }
+
+    /* Passcode Card */
+    .passcode-box {
+      background: #fff;
+      padding: 36px 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 340px;
+      width: 90%;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: top 0.5s ease, left 0.5s ease;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .passcode-box h2 {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      color: #c2185b;
+    }
+
+    .passcode-box p {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      color: #6d4c41;
+    }
+
+    .passcode-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #f48fb1;
+      border-radius: 10px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .passcode-box input:focus {
+      border-color: #c2185b;
+    }
+
+    .passcode-box button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: #c2185b;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .passcode-box button:hover {
+      background-color: #ad1457;
+    }
+
+    .error-msg {
+      color: #d32f2f;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+   
+    .letter-box {
+      display: none;
+      background: rgba(255, 253, 249, 0.94);
+      padding: 36px 26px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      line-height: 1.8;
+      animation: fadeIn 0.8s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    
+    .letter-side-pic {
+      float: right;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      margin: 0 0 12px 16px;
+      transform: rotate(4deg);
+    }
+
+    .letter-box h1 {
+      color: #c2185b;
+      margin-bottom: 20px;
+      font-size: 1.6rem;
+    }
+
+    .letter-box p {
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .signature {
+      margin-top: 28px;
+      font-style: italic;
+      text-align: right;
+      color: #c2185b;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND PHOTO LAYERS -->
+  <div class="bg-blur"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- PASSCODE SCREEN -->
+  <div class="passcode-box" id="passcodeScreen">
+    <h2>🔒 Secret Letter</h2>
+    <p id="hintText">Catch me first para mabuksan!</p>
+    <input type="password" id="passcodeInput" placeholder="Enter the passcode" />
+    <button onclick="checkPasscode()">Unlock</button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <!-- LETTER CONTENT -->
+  <div class="letter-box" id="letterScreen">
+    <img src="TJ.jpg" alt="TJ" class="letter-side-pic" />
+    <h1>Hello, TJ ko.,</h1>
+    <p>
+      Hello Sir, Pastor, and baby TJ. Andami ano? Wahhah, December na and today ay Christmas naaa. Our 1st Christmas together, as ahmm, MU/ Situationship.
+      I hope nakikita mo na, super happy ako with you, kahit na risky, pero masaya ako saiyo, saatin.
+    </p>
+    <p>
+      Thank you sa care, love, and acceptance na pinaparamdam mo, palagi. I hope na ganoon din ang nararamdaman mo. Thank you so much sa gifts, na-appreciate ko lahat, promise. Sorry din, if madalas ang logical or practical ko sa mga problems, hindi ko ni-tolerate iyong lungkot mo, kase I want you to become stronger by that, hindi ko nais na gatungan pa, gusto ko andoon ang comfort at realization at the same time. Ayun, Maligayang Pasko! I pray na gabayan ka ni Lord, palagi! Gabayan ang family mo, tuparin ang mga goals mo sa life, and more blessings saiyo at sa family mo.
+      I prayed that you get all the best things in life. Merry Christmas, TJ ko.
+      I love you.
+    </p>
+    <p class="signature">
+      Always yours,<br />
+      -K
+    </p>
+  </div>
+
+  <script>
+    const correctPasscode = "Operating System";
+    const box = document.getElementById("passcodeScreen");
+    const hintText = document.getElementById("hintText");
+    let isCaught = false;
+
+    function moveBox() {
+      if (isCaught) return;
+
+      const boxWidth = box.offsetWidth;
+      const boxHeight = box.offsetHeight;
+
+      const minX = boxWidth / 2 + 16;
+      const maxX = window.innerWidth - boxWidth / 2 - 16;
+      const minY = boxHeight / 2 + 16;
+      const maxY = window.innerHeight - boxHeight / 2 - 16;
+
+      const randomX = Math.random() * (maxX - minX) + minX;
+      const randomY = Math.random() * (maxY - minY) + minY;
+
+      box.style.left = randomX + "px";
+      box.style.top = randomY + "px";
+    }
+
+    const moveInterval = setInterval(moveBox, 1200);
+
+    box.addEventListener("click", function () {
+      if (!isCaught) {
+        isCaught = true;
+        clearInterval(moveInterval);
+        box.style.top = "50%";
+        box.style.left = "50%";
+        box.style.cursor = "default";
+        hintText.textContent = "Yey! Galing naman Love. Enter the passcode na:";
+      }
+    });
+
+    function checkPasscode() {
+      const input = document.getElementById("passcodeInput").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (input === correctPasscode) {
+        box.style.display = "none";
+        document.body.classList.add("unlocked");
+        document.getElementById("letterScreen").style.display = "block";
+      } else {
+        errorMsg.textContent = "Wrong passcode Mahal, try again! ❤️";
+      }
+    }
+
+    document.getElementById("passcodeInput").addEventListener("keypress", function (event) {
+      if (event.key === "Enter") {
+        checkPasscode();
+      }
+    });
+  </script>
+
+</body>
+</html>
