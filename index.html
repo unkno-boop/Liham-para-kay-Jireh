@@ -10,7 +10,7 @@
       margin: 0;
       padding: 0;
     }
-    
+
     body {
       min-height: 100vh;
       display: flex;
@@ -22,6 +22,10 @@
       color: #4a2c2a;
       overflow: hidden;
       position: relative;
+    }
+
+    body.unlocked {
+      overflow-y: auto;
     }
 
     .bg-blur {
@@ -39,6 +43,7 @@
       opacity: 0;
       transition: opacity 1s ease;
     }
+
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -122,7 +127,114 @@
       min-height: 18px;
     }
 
-   
+    /* Letter Selection (2 Sealed Envelopes) */
+    .picker-box {
+      display: none;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+      z-index: 3;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .picker-title {
+      color: #fff;
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .picker-sub {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .envelope-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .envelope-card {
+      background: rgba(255, 253, 249, 0.95);
+      border-radius: 18px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(90deg, #c2185b, #f06292);
+    }
+
+    .envelope-card.new-year::before {
+      background: linear-gradient(90deg, #5658a9, #c2185b);
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .envelope-seal {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #fce4ec;
+      color: #c2185b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: inset 0 0 0 2px rgba(194, 24, 91, 0.25);
+    }
+
+    .envelope-card.new-year .envelope-seal {
+      background: #ede7f6;
+      color: #4a3f8c;
+      box-shadow: inset 0 0 0 2px rgba(86, 88, 169, 0.28);
+    }
+
+    .envelope-card h3 {
+      color: #c2185b;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .envelope-card.new-year h3 {
+      color: #4a3f8c;
+    }
+
+    .envelope-card span {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: #6d4c41;
+      background: #f8f3ee;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    /* Letter Content */
     .letter-box {
       display: none;
       background: rgba(255, 253, 249, 0.94);
@@ -140,7 +252,6 @@
       z-index: 2;
     }
 
-    
     .letter-side-pic {
       float: right;
       width: 150px;
@@ -171,6 +282,24 @@
       color: #c2185b;
     }
 
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #fce4ec;
+      color: #c2185b;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #f8bbd0;
+    }
+
     @keyframes fadeIn {
       from {
         opacity: 0;
@@ -198,8 +327,30 @@
     <div class="error-msg" id="errorMsg"></div>
   </div>
 
-  <!-- LETTER CONTENT -->
-  <div class="letter-box" id="letterScreen">
+  <!-- TWO SEALED LETTERS PICKER -->
+  <div class="picker-box" id="pickerScreen">
+    <h2 class="picker-title">💌 Letters for you</h2>
+    <p class="picker-sub">Click and read your letters.</p>
+    <div class="envelope-grid">
+      <div class="envelope-card" onclick="openLetter('christmas')">
+        <div class="envelope-seal">✉️</div>
+        <h3>Christmas Letter</h3>
+        <p style="font-size: 0.92rem; color: #6d4c41;">Unang Pasko natin magkasama.</p>
+        <span>Tap to open</span>
+      </div>
+
+      <div class="envelope-card new-year" onclick="openLetter('newyear')">
+        <div class="envelope-seal">✉️</div>
+        <h3>New Year Letter</h3>
+        <p style="font-size: 0.92rem; color: #6d4c41;">Hiling at pasasalamat para sa 2027.</p>
+        <span>Tap to open</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHRISTMAS LETTER -->
+  <div class="letter-box" id="christmasLetter">
+    <button class="back-btn" onclick="backToPicker()">← Pumili ng ibang liham</button>
     <img src="TJ.jpg" alt="TJ" class="letter-side-pic" />
     <h1>Hello, TJ ko.,</h1>
     <p>
@@ -217,10 +368,32 @@
     </p>
   </div>
 
+  <!-- NEW YEAR LETTER -->
+  <div class="letter-box" id="newyearLetter">
+    <button class="back-btn" onclick="backToPicker()">← Choose another letter</button>
+    <img src="TJ2.jpg" alt="TJ" class="letter-side-pic" />
+    <h1>Hello TJ ko,</h1>
+    <p>
+      Happy new year, love. Mag-2027 na pooo, grabe, umabot ng ganito. Sobrang thankful ako saiyo, sa pag-dating mo sa buhay ko, blessing ka talaga ni Lord saakin.
+    </p>
+    <p>
+      Mahal kita, humahanga talaga ako saiyo, sa husay mo mag-turo, diction, at talino mo. Ikaw talaga ang standard ko, kaya salamat po sa lahat. Thank you sa mga efforts na pinapakita mo saakin, iyong consistency at determination mo na patunayan iyong genuine intention na meroon ka saatin. Patuloy kang pag-palain ni Lord, lalo na ang iyong pamilya. Alam ko tutuparin niya lahat ng desires ng heart mo, at matutupad lahat ng goals mo sa panibagong taon. Palagi mong alagaan ang sarili mo, okay? Sobrang proud ako saiyoo, lalo na kapag inaalagaan mo ang sarili mo, pogi mo kayaaa whahah, sa panibagong taon, hiling ko ang iyong tagumpay.
+    </p>
+    <p>
+      Sa 2027, please, unahin mo ang sarili mo, ilaan mo ang mga energy and time na meron ka sa worth it na bagay, huwag ka masyado mag-effort sa mga bagay-bagay na hindi naman required or hindi na saklaw ng responsibility mo. Piliin mo palagi ang kaginhawaan mo at kapahingahan. Iyon lamang ang aking nais na mangyari para saiyo. Kase ngayong taon, nakita ko kung iyong pagiging hard working, passion, and love mo sa trabaho at ginagawa mo, pero dapat balance lang palagi, mahal. So proud of you. I love you.
+    </p>
+    <p class="signature">
+      -K
+    </p>
+  </div>
+
   <script>
     const correctPasscode = "Operating System";
     const box = document.getElementById("passcodeScreen");
     const hintText = document.getElementById("hintText");
+    const pickerScreen = document.getElementById("pickerScreen");
+    const christmasLetter = document.getElementById("christmasLetter");
+    const newyearLetter = document.getElementById("newyearLetter");
     let isCaught = false;
 
     function moveBox() {
@@ -261,10 +434,28 @@
       if (input === correctPasscode) {
         box.style.display = "none";
         document.body.classList.add("unlocked");
-        document.getElementById("letterScreen").style.display = "block";
+        pickerScreen.style.display = "block";
       } else {
         errorMsg.textContent = "Wrong passcode Mahal, try again! ❤️";
       }
+    }
+
+    function openLetter(type) {
+      pickerScreen.style.display = "none";
+      christmasLetter.style.display = "none";
+      newyearLetter.style.display = "none";
+
+      if (type === "christmas") {
+        christmasLetter.style.display = "block";
+      } else if (type === "newyear") {
+        newyearLetter.style.display = "block";
+      }
+    }
+
+    function backToPicker() {
+      christmasLetter.style.display = "none";
+      newyearLetter.style.display = "none";
+      pickerScreen.style.display = "block";
     }
 
     document.getElementById("passcodeInput").addEventListener("keypress", function (event) {
